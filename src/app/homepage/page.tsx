@@ -13,12 +13,12 @@ export default function Homepage() {
     try {
       const saved = localStorage.getItem("todos");
       if (saved) setTodos(JSON.parse(saved));
-    } catch (err) {setError("Failed to load tasks.");} finally {
+    } catch (err) {setError();} finally {
       setLoading(false)}}, []);
   useEffect(() => {
     if (!loading) {
       try {localStorage.setItem("todos", JSON.stringify(todos));
-      } catch (err) {setError("Failed to save tasks.");}}
+      } catch (err) {setError("Failed to save tasks.", err);}}
   }, [todos, ]);
 
   function addTodo() {
