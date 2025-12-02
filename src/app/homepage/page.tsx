@@ -1,24 +1,24 @@
 "use client";
 import { useEffect, useState } from "react";
-
+type Todo = { id: number; text: string; completed: boolean; };
 export default function Homepage() {
   const [task, setTask] = useState("");
-  const [todos, setTodos] = useState([]);
-  const [editingId, setEditingId] = useState(null);
+  const [todos, setTodos] = useState<Todo[]>([]);  
+  const [editingId, setEditingId] = useState<number|null>(null);
   const [editingText, setEditingText] = useState("");
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string|null>(null);
 
  useEffect(() => {
     try {
       const saved = localStorage.getItem("todos");
       if (saved) setTodos(JSON.parse(saved));
-    } catch (err) {setError();} finally {
+    } catch (err) {setError(null);} finally {
       setLoading(false)}}, []);
   useEffect(() => {
     if (!loading) {
       try {localStorage.setItem("todos", JSON.stringify(todos));
-      } catch (err) {setError("Failed to save tasks.", err);}}
+      } catch (err) {setError("Failed to save tasks.");}}
   }, [todos, ]);
 
   function addTodo() {
@@ -34,29 +34,29 @@ export default function Homepage() {
     setTask("");
   }
 
-  function deleteTodo(id) {
+  function deleteTodo(id:number) {
     setTodos(todos.filter((t) => t.id !== id));
   }
 
-  function editTodo(id) {
+  function editTodo(id:number) {
     const todoToEdit = todos.find((t) => t.id === id);
     setEditingId(id);
-    setEditingText(todoToEdit.text);
+    setEditingText(todoToEdit!.text);
   }
 
-  function saveEdit(id) {
+  function saveEdit(id:number) {
     setTodos(
       todos.map((t) =>t.id === id ? { ...t, text: editingText } : t )
     );
     setEditingId(null);
     setEditingText("");
   }
-  function cancelEdit(){
+  function cancelEdit(id:number){
     setEditingId(null);
     setEditingText("");
   }
 
- function toggleTodo(id) {
+ function toggleTodo(id:number) {
   setTodos(
     todos.map((t) =>
       t.id === id ? { ...t, completed: !t.completed } : t
@@ -85,7 +85,7 @@ if (error) {
       />
       <button
         onClick={addTodo}
-        className="border-1 rounded px-3 py-0 btn bg-blue-300 font-bold hover:bg-blue-700 hover:text-white ml-2 active:bg-purple-400"
+        className="border:border-1 rounded px-3 py-0 btn bg-blue-300 font-bold hover:bg-blue-700 hover:text-white ml-2 active:bg-purple-400"
       >
         +</button>
 
